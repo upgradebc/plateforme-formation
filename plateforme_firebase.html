@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP-GRADE - Plateforme de Gestion des Formations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .logo-container {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo-container img {
+            height: 70px;
+            display: block;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin: 0;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .sync-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sync-status.synced {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .sync-status.syncing {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .sync-status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 2px solid #e9ecef;
+        }
+
+        .form-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .price-display {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .price-item {
+            text-align: center;
+        }
+
+        .price-item label {
+            display: block;
+            font-size: 0.9em;
+            color: #495057;
+            margin-bottom: 5px;
+        }
+
+        .price-item .amount {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .filter-section {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #ffc107;
+        }
+
+        .filter-section h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-group select {
+            padding: 10px 15px;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            font-size: 1em;
+            min-width: 250px;
+            background: white;
+        }
+
+        .filter-stats {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-stat-item label {
+            font-size: 0.85em;
+            color: #856404;
+            margin-bottom: 5px;
+        }
+
+        .filter-stat-item .value {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .table-section {
+            margin-top: 30px;
+            overflow-x: auto;
+        }
+
+        .table-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        tbody tr {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+            transform: scale(1.01);
+        }
+
+        tbody tr.alerte-formation {
+            background-color: #dc3545 !important;
+            color: white;
+            border-left: 4px solid #a71d2a;
+        }
+
+        tbody tr.formateur-affecte {
+            background-color: #cce5ff !important;
+            border-left: 4px solid #007bff;
+        }
+
+        tbody tr.formation-realisee {
+            background-color: #28a745 !important;
+            color: white;
+            border-left: 4px solid #1e7e34;
+        }
+
+        tbody tr.date-passee {
+            background-color: #20c997 !important;
+            color: white;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-affecte {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-non-affecte {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-paye {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-non-paye {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: all 0.2s;
+        }
+
+        .btn-edit {
+            background: #007bff;
+        }
+
+        .btn-edit:hover {
+            background: #0056b3;
+            transform: scale(1.1);
+        }
+
+        .btn-delete {
+            background: #dc3545;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+            transform: scale(1.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stat-card {
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-card.revenu-ht {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .stat-card.revenu-ttc {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+        }
+
+        .stat-card.total-formations {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .stat-card.formations-affectees {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        }
+
+        .stat-card.alertes {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+        }
+
+        .stat-card.alertes.has-alerts {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+
+        .stat-card.formations-realisees {
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+        }
+
+        .stat-card.factures-payees {
+            background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+        }
+
+        .stat-card.reste-payer {
+            background: linear-gradient(135deg, #fd7e14 0%, #e8590c 100%);
+        }
+
+        .stat-card h3 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .date-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .date-input-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .date-input-row input {
+            flex: 1;
+        }
+
+        .remove-date-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .add-date-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+        }
+
+        .config-section {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 2px solid #667eea;
+        }
+
+        .config-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .config-section code {
+            background: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #dc3545;
+        }
+
+        .config-section ol {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .config-section ol li {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .logo-container img {
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Indicateur de synchronisation -->
+    <div class="sync-status" id="syncStatus">
+        <span>⚠️</span>
+        <span id="syncText">Configuration requise</span>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="data:image/png;base64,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" alt="UP-GRADE Business Consulting" id="logoImg">
+                </div>
+                <h1>Gestion des Formations</h1>
+            </div>
+            <p>Plateforme de gestion complète - Données synchronisées sur tous vos appareils</p>
+        </div>
+
+        <div class="content">
+            <!-- Configuration Firebase -->
+            <div class="config-section" id="configSection">
+                <h3>🔧 Configuration Firebase - Instructions</h3>
+                <p><strong>Pour activer la synchronisation des données, suivez ces étapes :</strong></p>
+                <ol>
+                    <li>Allez sur <a href="https://console.firebase.google.com" target="_blank">Firebase Console</a></li>
+                    <li>Créez un nouveau projet (nom : "UP-GRADE-Formations")</li>
+                    <li>Activez <strong>Firestore Database</strong> en mode test</li>
+                    <li>Allez dans Paramètres du projet ⚙️ → Vos applications</li>
+                    <li>Cliquez sur l'icône Web <code>&lt;/&gt;</code></li>
+                    <li>Enregistrez l'app (nom : "Plateforme")</li>
+                    <li>Copiez la configuration et collez-la dans le script ci-dessous (ligne 850)</li>
+                </ol>
+                <p style="margin-top: 15px;"><strong>⚠️ Une fois configuré, cette section disparaîtra automatiquement</strong></p>
+            </div>
+
+            <!-- Statistiques -->
+            <div class="stats-grid">
+                <div class="stat-card revenu-ht">
+                    <h3>📊 Revenu HT Net</h3>
+                    <div class="value" id="revenuHT">0.00 DH</div>
+                </div>
+                <div class="stat-card revenu-ttc">
+                    <h3>💵 Revenu TTC Total</h3>
+                    <div class="value" id="revenuTotal">0.00 DH</div>
+                </div>
+                <div class="stat-card total-formations">
+                    <h3>Total Formations</h3>
+                    <div class="value" id="totalFormations">0</div>
+                </div>
+                <div class="stat-card formations-affectees">
+                    <h3>Formations Affectées</h3>
+                    <div class="value" id="formationsAffectees">0</div>
+                </div>
+                <div class="stat-card alertes" id="alertesCard">
+                    <h3>⚠️ Alertes (J-7)</h3>
+                    <div class="value" id="formationsAlertes">0</div>
+                </div>
+                <div class="stat-card formations-realisees">
+                    <h3>✅ Formations Réalisées</h3>
+                    <div class="value" id="formationsRealisees">0</div>
+                </div>
+                <div class="stat-card factures-payees">
+                    <h3>💰 Factures Payées</h3>
+                    <div class="value" id="facturesPayees">0</div>
+                </div>
+                <div class="stat-card reste-payer">
+                    <h3>⏳ Reste à Payer Formateurs</h3>
+                    <div class="value" id="resteAPayer">0.00 DH</div>
+                </div>
+            </div>
+
+            <!-- Section Gestion des Formateurs (Pliable) -->
+            <div class="form-section" id="formateurSection">
+                <h2 onclick="toggleSection('formateurContent')">👨‍🏫 Gestion des Formateurs <span style="margin-left: auto; font-size: 0.8em;">▼</span></h2>
+                <div id="formateurContent" class="form-content" style="display: none;">
+                    <form id="formateurForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Nom du Formateur *</label>
+                                <input type="text" id="nomFormateur" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Téléphone *</label>
+                                <input type="tel" id="telephoneFormateur" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Honoraires par Jour (DH)</label>
+                                <input type="number" id="honorairesFormateur" step="0.01">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">➕ Ajouter Formateur</button>
+                    </form>
+                    
+                    <div id="formateursListe" style="margin-top: 20px;"></div>
+                </div>
+            </div>
+
+            <!-- Section Ajout de Formation -->
+            <div class="form-section">
+                <h2 id="formTitle">📝 Ajouter une Formation</h2>
+                <form id="formationForm">
+                    <input type="hidden" id="formationId">
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Thématique de la Formation *</label>
+                            <input type="text" id="thematique" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Nom du Client / Entreprise *</label>
+                            <input type="text" id="nomClient" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Dates de la Formation *</label>
+                            <div class="date-inputs" id="dateInputs">
+                                <div class="date-input-row">
+                                    <input type="date" class="formation-date" required>
+                                </div>
+                            </div>
+                            <button type="button" class="add-date-btn" onclick="addDateInput()">➕ Ajouter une date</button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Prix HT (DH) *</label>
+                            <input type="number" id="prixHT" step="0.01" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Nombre de Jours *</label>
+                            <input type="number" id="nombreJours" min="1" value="1" required>
+                        </div>
+                    </div>
+
+                    <div class="price-display">
+                        <div class="price-item">
+                            <label>Prix HT Total</label>
+                            <div class="amount" id="prixHTTotalDisplay">0.00 DH</div>
+                        </div>
+                        <div class="price-item">
+                            <label>TVA (20%)</label>
+                            <div class="amount" id="tvaDisplay">0.00 DH</div>
+                        </div>
+                        <div class="price-item">
+                            <label>Prix TTC Total</label>
+                            <div class="amount" id="prixTTCDisplay">0.00 DH</div>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="facturePaye">
+                        <label for="facturePaye">✅ Facture payée</label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="formationRealisee">
+                        <label for="formationRealisee">✅ Formation réalisée</label>
+                    </div>
+
+                    <!-- Section Formateur -->
+                    <div class="form-section" style="margin-top: 20px;">
+                        <h3 style="color: #667eea; margin-bottom: 15px;">👨‍🏫 Affectation du Formateur</h3>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="formateurAffecte" onchange="toggleFormateurFields()">
+                            <label for="formateurAffecte">Affecter un formateur</label>
+                        </div>
+
+                        <div id="formateurFields" style="display: none; margin-top: 20px;">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Sélectionner un Formateur</label>
+                                    <select id="formateurSelect" onchange="fillFormateurInfo()">
+                                        <option value="">-- Choisir un formateur --</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Nom du Formateur</label>
+                                    <input type="text" id="nomFormateurFormation">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Téléphone</label>
+                                    <input type="tel" id="telephone">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Honoraires par Jour (DH)</label>
+                                    <input type="number" id="honoraires" step="0.01">
+                                </div>
+                            </div>
+
+                            <div class="price-display" style="margin-top: 15px;">
+                                <div class="price-item">
+                                    <label>Honoraires Totaux</label>
+                                    <div class="amount" id="honorairesTotalDisplay">0.00 DH</div>
+                                </div>
+                            </div>
+
+                            <div class="checkbox-group" style="margin-top: 15px;">
+                                <input type="checkbox" id="formateurPaye">
+                                <label for="formateurPaye">✅ Formateur payé</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px; display: flex; gap: 15px;">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">➕ Ajouter la Formation</button>
+                        <button type="button" class="btn btn-secondary" id="cancelBtn" onclick="cancelEdit()" style="display: none;">❌ Annuler</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Filtre par entreprise -->
+            <div class="filter-section">
+                <h3>🔍 Filtrer par Entreprise</h3>
+                <div class="filter-group">
+                    <select id="entrepriseFilter" onchange="filterByEntreprise()">
+                        <option value="">Toutes les entreprises</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="resetFilter()">🔄 Réinitialiser</button>
+                </div>
+                <div class="filter-stats" id="filterStats" style="display: none; margin-top: 15px;">
+                    <div class="filter-stat-item">
+                        <label>Formations</label>
+                        <div class="value" id="filterFormationsCount">0</div>
+                    </div>
+                    <div class="filter-stat-item">
+                        <label>Revenu HT</label>
+                        <div class="value" id="filterRevenuHT">0.00 DH</div>
+                    </div>
+                    <div class="filter-stat-item">
+                        <label>Revenu TTC</label>
+                        <div class="value" id="filterRevenuTTC">0.00 DH</div>
+                    </div>
+                    <div class="filter-stat-item">
+                        <label>Honoraires</label>
+                        <div class="value" id="filterHonoraires">0.00 DH</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export/Import -->
+            <div style="margin-bottom: 20px; display: flex; gap: 15px;">
+                <button onclick="exportData()" class="btn btn-primary">📤 Exporter les Données</button>
+                <label for="importFile" class="btn btn-secondary" style="cursor: pointer;">
+                    📥 Importer les Données
+                    <input type="file" id="importFile" accept=".json" onchange="importData(event)" style="display: none;">
+                </label>
+            </div>
+
+            <!-- Table des Formations -->
+            <div class="table-section">
+                <h2>📋 Liste des Formations</h2>
+                <div id="tableContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // 🔥 CONFIGURATION FIREBASE - À REMPLACER PAR VOS PROPRES CLÉS
+        // Instructions complètes dans la section bleue en haut de la page
+        
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, getDocs, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        // ⚠️ IMPORTANT : Remplacez cette configuration par la vôtre
+        const firebaseConfig = {
+            apiKey: "VOTRE_API_KEY",
+            authDomain: "VOTRE_PROJECT_ID.firebaseapp.com",
+            projectId: "VOTRE_PROJECT_ID",
+            storageBucket: "VOTRE_PROJECT_ID.appspot.com",
+            messagingSenderId: "VOTRE_MESSAGING_SENDER_ID",
+            appId: "VOTRE_APP_ID"
+        };
+
+        // Vérifier si Firebase est configuré
+        const isConfigured = firebaseConfig.apiKey !== "VOTRE_API_KEY";
+        
+        let app, db;
+        
+        if (isConfigured) {
+            try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                updateSyncStatus('synced', '✅ Connecté - Données synchronisées');
+                document.getElementById('configSection').style.display = 'none';
+                
+                // Charger les données depuis Firebase
+                loadFromFirebase();
+            } catch (error) {
+                console.error('Erreur Firebase:', error);
+                updateSyncStatus('error', '❌ Erreur de connexion');
+            }
+        } else {
+            updateSyncStatus('error', '⚠️ Configuration requise');
+        }
+
+        // Fonction pour mettre à jour le statut de synchronisation
+        function updateSyncStatus(status, text) {
+            const statusEl = document.getElementById('syncStatus');
+            const textEl = document.getElementById('syncText');
+            statusEl.className = 'sync-status ' + status;
+            textEl.textContent = text;
+        }
+
+        // Charger les données depuis Firebase
+        async function loadFromFirebase() {
+            try {
+                updateSyncStatus('syncing', '🔄 Synchronisation...');
+                
+                // Charger les formations
+                const formationsSnapshot = await getDocs(collection(db, 'formations'));
+                window.formations = [];
+                formationsSnapshot.forEach((doc) => {
+                    window.formations.push({ id: doc.id, ...doc.data() });
+                });
+                
+                // Charger les formateurs
+                const formateursSnapshot = await getDocs(collection(db, 'formateurs'));
+                window.formateurs = [];
+                formateursSnapshot.forEach((doc) => {
+                    window.formateurs.push({ id: doc.id, ...doc.data() });
+                });
+                
+                window.updateDisplay();
+                window.updateFormateursSelect();
+                window.updateFormateursListe();
+                
+                updateSyncStatus('synced', '✅ Synchronisé');
+                
+                // Écouter les changements en temps réel
+                setupRealtimeListeners();
+            } catch (error) {
+                console.error('Erreur de chargement:', error);
+                updateSyncStatus('error', '❌ Erreur de chargement');
+            }
+        }
+
+        // Écouter les changements en temps réel
+        function setupRealtimeListeners() {
+            // Formations
+            onSnapshot(collection(db, 'formations'), (snapshot) => {
+                window.formations = [];
+                snapshot.forEach((doc) => {
+                    window.formations.push({ id: doc.id, ...doc.data() });
+                });
+                window.updateDisplay();
+            });
+            
+            // Formateurs
+            onSnapshot(collection(db, 'formateurs'), (snapshot) => {
+                window.formateurs = [];
+                snapshot.forEach((doc) => {
+                    window.formateurs.push({ id: doc.id, ...doc.data() });
+                });
+                window.updateFormateursSelect();
+                window.updateFormateursListe();
+            });
+        }
+
+        // Exposer les fonctions Firebase globalement
+        window.saveFormationToFirebase = async function(formation) {
+            if (!isConfigured) return;
+            try {
+                updateSyncStatus('syncing', '🔄 Sauvegarde...');
+                if (formation.id && typeof formation.id === 'string' && formation.id.length > 15) {
+                    await updateDoc(doc(db, 'formations', formation.id), formation);
+                } else {
+                    const docRef = await addDoc(collection(db, 'formations'), formation);
+                    formation.id = docRef.id;
+                }
+                updateSyncStatus('synced', '✅ Sauvegardé');
+            } catch (error) {
+                console.error('Erreur de sauvegarde:', error);
+                updateSyncStatus('error', '❌ Erreur de sauvegarde');
+            }
+        };
+
+        window.deleteFormationFromFirebase = async function(id) {
+            if (!isConfigured) return;
+            try {
+                updateSyncStatus('syncing', '🔄 Suppression...');
+                await deleteDoc(doc(db, 'formations', id));
+                updateSyncStatus('synced', '✅ Supprimé');
+            } catch (error) {
+                console.error('Erreur de suppression:', error);
+                updateSyncStatus('error', '❌ Erreur');
+            }
+        };
+
+        window.saveFormateurToFirebase = async function(formateur) {
+            if (!isConfigured) return;
+            try {
+                updateSyncStatus('syncing', '🔄 Sauvegarde...');
+                const docRef = await addDoc(collection(db, 'formateurs'), formateur);
+                formateur.id = docRef.id;
+                updateSyncStatus('synced', '✅ Sauvegardé');
+            } catch (error) {
+                console.error('Erreur de sauvegarde:', error);
+                updateSyncStatus('error', '❌ Erreur');
+            }
+        };
+
+        window.deleteFormateurFromFirebase = async function(id) {
+            if (!isConfigured) return;
+            try {
+                updateSyncStatus('syncing', '🔄 Suppression...');
+                await deleteDoc(doc(db, 'formateurs', id));
+                updateSyncStatus('synced', '✅ Supprimé');
+            } catch (error) {
+                console.error('Erreur:', error);
+                updateSyncStatus('error', '❌ Erreur');
+            }
+        };
+    </script>
+
+    <script>
+        // Variables globales
+        let formations = [];
+        let formateurs = [];
+        let editingId = null;
+        let currentFilter = '';
+
+        // Toggle section
+        function toggleSection(contentId) {
+            const content = document.getElementById(contentId);
+            const icon = event.target.querySelector('span');
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                if (icon) icon.textContent = '▼';
+            } else {
+                content.style.display = 'none';
+                if (icon) icon.textContent = '▶';
+            }
+        }
+
+        // Ajouter un formateur
+        document.getElementById('formateurForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formateur = {
+                nom: document.getElementById('nomFormateur').value,
+                telephone: document.getElementById('telephoneFormateur').value,
+                honoraires: parseFloat(document.getElementById('honorairesFormateur').value) || 0
+            };
+            
+            if (typeof window.saveFormateurToFirebase === 'function') {
+                await window.saveFormateurToFirebase(formateur);
+            }
+            
+            this.reset();
+            showAutoSaveNotification('✅ Formateur ajouté avec succès !');
+        });
+
+        // Mettre à jour la liste des formateurs
+        function updateFormateursListe() {
+            const container = document.getElementById('formateursListe');
+            if (formateurs.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #6c757d;">Aucun formateur enregistré</p>';
+                return;
+            }
+
+            let html = '<div style="background: white; padding: 15px; border-radius: 8px;">';
+            html += '<h4 style="margin-bottom: 15px; color: #667eea;">Liste des Formateurs</h4>';
+            
+            formateurs.forEach(f => {
+                html += `
+                    <div style="padding: 10px; border-bottom: 1px solid #dee2e6; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong style="color: #667eea;">${f.nom}</strong><br>
+                            <small>📞 ${f.telephone} | 💰 ${f.honoraires.toFixed(2)} DH/jour</small>
+                        </div>
+                        <button onclick="deleteFormateur('${f.id}')" style="background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">🗑️</button>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // Supprimer un formateur
+        async function deleteFormateur(id) {
+            if (confirm('Voulez-vous vraiment supprimer ce formateur ?')) {
+                if (typeof window.deleteFormateurFromFirebase === 'function') {
+                    await window.deleteFormateurFromFirebase(id);
+                }
+                showAutoSaveNotification('🗑️ Formateur supprimé');
+            }
+        }
+
+        // Mettre à jour le select des formateurs
+        function updateFormateursSelect() {
+            const select = document.getElementById('formateurSelect');
+            select.innerHTML = '<option value="">-- Choisir un formateur --</option>';
+            
+            formateurs.forEach(f => {
+                const option = document.createElement('option');
+                option.value = f.id;
+                option.textContent = `${f.nom} - ${f.telephone}`;
+                option.dataset.nom = f.nom;
+                option.dataset.telephone = f.telephone;
+                option.dataset.honoraires = f.honoraires;
+                select.appendChild(option);
+            });
+        }
+
+        // Remplir les infos du formateur
+        function fillFormateurInfo() {
+            const select = document.getElementById('formateurSelect');
+            const option = select.options[select.selectedIndex];
+            
+            if (option.value) {
+                document.getElementById('nomFormateurFormation').value = option.dataset.nom;
+                document.getElementById('telephone').value = option.dataset.telephone;
+                document.getElementById('honoraires').value = option.dataset.honoraires;
+            } else {
+                document.getElementById('nomFormateurFormation').value = '';
+                document.getElementById('telephone').value = '';
+                document.getElementById('honoraires').value = '';
+            }
+            
+            calculateHonorairesTotal();
+        }
+
+        // Toggle des champs formateur
+        function toggleFormateurFields() {
+            const checked = document.getElementById('formateurAffecte').checked;
+            const fields = document.getElementById('formateurFields');
+            fields.style.display = checked ? 'block' : 'none';
+            
+            if (!checked) {
+                document.getElementById('formateurSelect').value = '';
+                document.getElementById('nomFormateurFormation').value = '';
+                document.getElementById('telephone').value = '';
+                document.getElementById('honoraires').value = '';
+                document.getElementById('formateurPaye').checked = false;
+            }
+            
+            calculateHonorairesTotal();
+        }
+
+        // Ajouter une date
+        function addDateInput() {
+            const container = document.getElementById('dateInputs');
+            const newRow = document.createElement('div');
+            newRow.className = 'date-input-row';
+            newRow.innerHTML = `
+                <input type="date" class="formation-date" required>
+                <button type="button" class="remove-date-btn" onclick="removeDateInput(this)">❌</button>
+            `;
+            container.appendChild(newRow);
+        }
+
+        // Supprimer une date
+        function removeDateInput(button) {
+            const container = document.getElementById('dateInputs');
+            if (container.children.length > 1) {
+                button.parentElement.remove();
+            }
+        }
+
+        // Calculer les prix
+        function calculatePrices() {
+            const prixHT = parseFloat(document.getElementById('prixHT').value) || 0;
+            const nombreJours = parseInt(document.getElementById('nombreJours').value) || 1;
+            
+            const prixHTTotal = prixHT * nombreJours;
+            const tva = prixHTTotal * 0.20;
+            const prixTTC = prixHTTotal + tva;
+            
+            document.getElementById('prixHTTotalDisplay').textContent = prixHTTotal.toFixed(2) + ' DH';
+            document.getElementById('tvaDisplay').textContent = tva.toFixed(2) + ' DH';
+            document.getElementById('prixTTCDisplay').textContent = prixTTC.toFixed(2) + ' DH';
+            
+            calculateHonorairesTotal();
+        }
+
+        // Calculer les honoraires
+        function calculateHonorairesTotal() {
+            const honoraires = parseFloat(document.getElementById('honoraires').value) || 0;
+            const nombreJours = parseInt(document.getElementById('nombreJours').value) || 1;
+            const honorairesTotal = honoraires * nombreJours;
+            
+            document.getElementById('honorairesTotalDisplay').textContent = honorairesTotal.toFixed(2) + ' DH';
+        }
+
+        // Écouter les changements
+        document.getElementById('prixHT').addEventListener('input', calculatePrices);
+        document.getElementById('nombreJours').addEventListener('input', calculatePrices);
+        document.getElementById('honoraires').addEventListener('input', calculateHonorairesTotal);
+
+        // Soumettre le formulaire
+        document.getElementById('formationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const dates = Array.from(document.querySelectorAll('.formation-date')).map(input => input.value);
+            const prixHT = parseFloat(document.getElementById('prixHT').value);
+            const nombreJours = parseInt(document.getElementById('nombreJours').value);
+            const honoraires = parseFloat(document.getElementById('honoraires').value) || 0;
+            
+            const formation = {
+                id: editingId,
+                nomClient: document.getElementById('nomClient').value,
+                thematique: document.getElementById('thematique').value,
+                dates: dates,
+                prixHT: prixHT,
+                nombreJours: nombreJours,
+                prixHTTotal: prixHT * nombreJours,
+                prixTTC: (prixHT * nombreJours) * 1.20,
+                facturePaye: document.getElementById('facturePaye').checked,
+                formationRealisee: document.getElementById('formationRealisee').checked,
+                formateurAffecte: document.getElementById('formateurAffecte').checked,
+                nomFormateur: document.getElementById('nomFormateurFormation').value,
+                telephone: document.getElementById('telephone').value,
+                honoraires: honoraires,
+                honorairesTotal: honoraires * nombreJours,
+                formateurPaye: document.getElementById('formateurPaye').checked
+            };
+            
+            if (typeof window.saveFormationToFirebase === 'function') {
+                await window.saveFormationToFirebase(formation);
+            }
+            
+            showAutoSaveNotification(editingId ? '✅ Formation mise à jour !' : '✅ Formation ajoutée !');
+            
+            this.reset();
+            cancelEdit();
+            
+            document.getElementById('dateInputs').innerHTML = `
+                <div class="date-input-row">
+                    <input type="date" class="formation-date" required>
+                </div>
+            `;
+        });
+
+        // Vérifier si alerte nécessaire
+        function needsAlert(formation) {
+            if (formation.formateurAffecte || formation.formationRealisee) {
+                return false;
+            }
+            
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            const firstDate = new Date(formation.dates[0]);
+            firstDate.setHours(0, 0, 0, 0);
+            
+            const diffTime = firstDate - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            return diffDays <= 7 && diffDays >= 0;
+        }
+
+        // Vérifier si la date est passée
+        function isDatePassed(formation) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            const lastDate = new Date(formation.dates[formation.dates.length - 1]);
+            lastDate.setHours(0, 0, 0, 0);
+            
+            return lastDate < today;
+        }
+
+        // Modifier une formation
+        function editFormation(id) {
+            const formation = formations.find(f => f.id === id);
+            if (!formation) return;
+            
+            editingId = id;
+            
+            document.getElementById('formTitle').textContent = '✏️ Modifier la Formation';
+            document.getElementById('submitBtn').textContent = '💾 Enregistrer les Modifications';
+            document.getElementById('cancelBtn').style.display = 'inline-flex';
+            
+            document.getElementById('nomClient').value = formation.nomClient;
+            document.getElementById('thematique').value = formation.thematique;
+            document.getElementById('prixHT').value = formation.prixHT;
+            document.getElementById('nombreJours').value = formation.nombreJours;
+            document.getElementById('facturePaye').checked = formation.facturePaye;
+            document.getElementById('formationRealisee').checked = formation.formationRealisee;
+            
+            const dateContainer = document.getElementById('dateInputs');
+            dateContainer.innerHTML = '';
+            formation.dates.forEach((date, index) => {
+                const row = document.createElement('div');
+                row.className = 'date-input-row';
+                row.innerHTML = `
+                    <input type="date" class="formation-date" value="${date}" required>
+                    ${index > 0 ? '<button type="button" class="remove-date-btn" onclick="removeDateInput(this)">❌</button>' : ''}
+                `;
+                dateContainer.appendChild(row);
+            });
+            
+            document.getElementById('formateurAffecte').checked = formation.formateurAffecte;
+            toggleFormateurFields();
+            
+            if (formation.formateurAffecte) {
+                document.getElementById('nomFormateurFormation').value = formation.nomFormateur;
+                document.getElementById('telephone').value = formation.telephone;
+                document.getElementById('honoraires').value = formation.honoraires;
+                document.getElementById('formateurPaye').checked = formation.formateurPaye;
+            }
+            
+            calculatePrices();
+            
+            document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Annuler l'édition
+        function cancelEdit() {
+            editingId = null;
+            document.getElementById('formTitle').textContent = '📝 Ajouter une Formation';
+            document.getElementById('submitBtn').textContent = '➕ Ajouter la Formation';
+            document.getElementById('cancelBtn').style.display = 'none';
+            document.getElementById('formationForm').reset();
+            toggleFormateurFields();
+        }
+
+        // Supprimer une formation
+        async function deleteFormation(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette formation ?')) {
+                if (typeof window.deleteFormationFromFirebase === 'function') {
+                    await window.deleteFormationFromFirebase(id);
+                }
+                showAutoSaveNotification('🗑️ Formation supprimée');
+            }
+        }
+
+        // Notification
+        function showAutoSaveNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Mettre à jour l'affichage
+        function updateDisplay() {
+            updateStats();
+            updateTable();
+            updateEntrepriseFilter();
+        }
+
+        // Mettre à jour les statistiques
+        function updateStats() {
+            const total = formations.length;
+            const affectees = formations.filter(f => f.formateurAffecte).length;
+            const alertes = formations.filter(f => needsAlert(f)).length;
+            const realisees = formations.filter(f => f.formationRealisee).length;
+            const payees = formations.filter(f => f.facturePaye).length;
+            
+            const revenuHTBrut = formations.reduce((sum, f) => sum + (f.prixHTTotal || f.prixHT || 0), 0);
+            const honorairesPayes = formations.reduce((sum, f) => {
+                if (f.formateurAffecte && f.formateurPaye) {
+                    return sum + (f.honorairesTotal || f.honoraires || 0);
+                }
+                return sum;
+            }, 0);
+            const revenuHTNet = revenuHTBrut - honorairesPayes;
+            const revenuTTC = revenuHTNet * 1.20;
+            
+            const resteAPayer = formations.reduce((sum, f) => {
+                if (f.formateurAffecte && !f.formateurPaye) {
+                    return sum + (f.honorairesTotal || f.honoraires || 0);
+                }
+                return sum;
+            }, 0);
+
+            document.getElementById('totalFormations').textContent = total;
+            document.getElementById('formationsAffectees').textContent = affectees;
+            document.getElementById('formationsAlertes').textContent = alertes;
+            document.getElementById('formationsRealisees').textContent = realisees;
+            document.getElementById('facturesPayees').textContent = payees;
+            document.getElementById('revenuHT').textContent = revenuHTNet.toFixed(2) + ' DH';
+            document.getElementById('revenuTotal').textContent = revenuTTC.toFixed(2) + ' DH';
+            document.getElementById('resteAPayer').textContent = resteAPayer.toFixed(2) + ' DH';
+            
+            const alertesCard = document.getElementById('alertesCard');
+            if (alertes > 0) {
+                alertesCard.classList.add('has-alerts');
+            } else {
+                alertesCard.classList.remove('has-alerts');
+            }
+        }
+
+        // Mettre à jour le filtre des entreprises
+        function updateEntrepriseFilter() {
+            const select = document.getElementById('entrepriseFilter');
+            const entreprises = [...new Set(formations.map(f => f.nomClient))].sort();
+            
+            select.innerHTML = '<option value="">Toutes les entreprises</option>';
+            entreprises.forEach(entreprise => {
+                const option = document.createElement('option');
+                option.value = entreprise;
+                option.textContent = entreprise;
+                select.appendChild(option);
+            });
+        }
+
+        // Filtrer par entreprise
+        function filterByEntreprise() {
+            currentFilter = document.getElementById('entrepriseFilter').value;
+            updateTable();
+            
+            if (currentFilter) {
+                const filtered = formations.filter(f => f.nomClient === currentFilter);
+                
+                const totalFormations = filtered.length;
+                const revenuHT = filtered.reduce((sum, f) => sum + (f.prixHTTotal || 0), 0);
+                const revenuTTC = filtered.reduce((sum, f) => sum + (f.prixTTC || 0), 0);
+                const honoraires = filtered.reduce((sum, f) => {
+                    if (f.formateurAffecte) {
+                        return sum + (f.honorairesTotal || 0);
+                    }
+                    return sum;
+                }, 0);
+                
+                document.getElementById('filterFormationsCount').textContent = totalFormations;
+                document.getElementById('filterRevenuHT').textContent = revenuHT.toFixed(2) + ' DH';
+                document.getElementById('filterRevenuTTC').textContent = revenuTTC.toFixed(2) + ' DH';
+                document.getElementById('filterHonoraires').textContent = honoraires.toFixed(2) + ' DH';
+                
+                document.getElementById('filterStats').style.display = 'flex';
+            } else {
+                document.getElementById('filterStats').style.display = 'none';
+            }
+        }
+
+        // Réinitialiser le filtre
+        function resetFilter() {
+            document.getElementById('entrepriseFilter').value = '';
+            filterByEntreprise();
+        }
+
+        // Mettre à jour la table
+        function updateTable() {
+            const container = document.getElementById('tableContainer');
+
+            if (formations.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <h3>Aucune formation enregistrée</h3>
+                        <p>Commencez par ajouter votre première formation ci-dessus</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let formationsToShow = currentFilter 
+                ? formations.filter(f => f.nomClient === currentFilter)
+                : formations;
+
+            const formationsTries = [...formationsToShow].sort((a, b) => {
+                const dateA = new Date(a.dates[0]);
+                const dateB = new Date(b.dates[0]);
+                return dateA - dateB;
+            });
+
+            let html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Thématique</th>
+                            <th>Dates</th>
+                            <th>Statut Formateur</th>
+                            <th>Formateur</th>
+                            <th>Téléphone</th>
+                            <th>Honoraires</th>
+                            <th>Formateur Payé</th>
+                            <th>Prix HT</th>
+                            <th>Prix TTC</th>
+                            <th>Facture</th>
+                            <th>Formation Réalisée</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            formationsTries.forEach(formation => {
+                const datesFormatted = formation.dates.map(d => {
+                    return new Date(d).toLocaleDateString('fr-FR');
+                }).join('<br>');
+                
+                const prixHTTotal = formation.prixHTTotal || formation.prixHT;
+                const honorairesTotal = formation.honorairesTotal || formation.honoraires;
+                
+                let classeRow = '';
+                if (formation.formationRealisee) {
+                    classeRow = 'formation-realisee';
+                } else if (isDatePassed(formation)) {
+                    classeRow = 'date-passee';
+                } else if (needsAlert(formation)) {
+                    classeRow = 'alerte-formation';
+                } else if (formation.formateurAffecte) {
+                    classeRow = 'formateur-affecte';
+                }
+                
+                html += `
+                    <tr class="${classeRow}" onclick="editFormation('${formation.id}')" style="cursor: pointer;">
+                        <td>${formation.nomClient}</td>
+                        <td><strong>${formation.thematique}</strong></td>
+                        <td>${datesFormatted}</td>
+                        <td>
+                            <span class="status-badge ${formation.formateurAffecte ? 'status-affecte' : 'status-non-affecte'}">
+                                ${formation.formateurAffecte ? '✓ Affecté' : '✗ Non Affecté'}
+                            </span>
+                        </td>
+                        <td>${formation.nomFormateur || '-'}</td>
+                        <td>${formation.telephone || '-'}</td>
+                        <td>${honorairesTotal ? honorairesTotal.toFixed(2) + ' DH' : '-'}</td>
+                        <td>
+                            <span class="status-badge ${formation.formateurPaye ? 'status-paye' : 'status-non-paye'}">
+                                ${formation.formateurPaye ? '✓ Payé' : '✗ Non Payé'}
+                            </span>
+                        </td>
+                        <td>${prixHTTotal.toFixed(2)} DH</td>
+                        <td><strong>${formation.prixTTC.toFixed(2)} DH</strong></td>
+                        <td>
+                            <span class="status-badge ${formation.facturePaye ? 'status-paye' : 'status-non-paye'}">
+                                ${formation.facturePaye ? '✓ Payée' : '✗ Non Payée'}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status-badge ${formation.formationRealisee ? 'status-affecte' : 'status-non-affecte'}">
+                                ${formation.formationRealisee ? '✓ Réalisée' : '✗ Non Réalisée'}
+                            </span>
+                        </td>
+                        <td onclick="event.stopPropagation();">
+                            <div class="action-buttons">
+                                <button class="btn-edit" onclick="editFormation('${formation.id}')">✏️</button>
+                                <button class="btn-delete" onclick="deleteFormation('${formation.id}')">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                    </tbody>
+                </table>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        // Export
+        function exportData() {
+            if (formations.length === 0 && formateurs.length === 0) {
+                showAutoSaveNotification('⚠️ Aucune donnée à exporter !');
+                return;
+            }
+
+            const dataToExport = {
+                formations: formations,
+                formateurs: formateurs,
+                totalFormations: formations.length,
+                totalFormateurs: formateurs.length,
+                exportDate: new Date().toISOString(),
+                version: "1.0"
+            };
+
+            const dataStr = JSON.stringify(dataToExport, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `upgrade_backup_${new Date().toISOString().split('T')[0]}.json`;
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            showAutoSaveNotification(`📤 Exporté: ${formations.length} formation(s) et ${formateurs.length} formateur(s) !`);
+        }
+
+        // Import
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    
+                    if (!importedData.formations || !Array.isArray(importedData.formations)) {
+                        showAutoSaveNotification('❌ Fichier invalide !');
+                        return;
+                    }
+
+                    const nbFormations = importedData.formations.length;
+                    const nbFormateurs = importedData.formateurs ? importedData.formateurs.length : 0;
+                    
+                    const confirmMsg = `Voulez-vous importer ces données ?\n\n` +
+                                       `📋 ${nbFormations} formation(s)\n` +
+                                       `👨‍🏫 ${nbFormateurs} formateur(s)\n\n` +
+                                       `⚠️ Cela va remplacer vos données actuelles !`;
+                    
+                    if (!confirm(confirmMsg)) {
+                        event.target.value = '';
+                        return;
+                    }
+
+                    formations = importedData.formations;
+                    if (importedData.formateurs && Array.isArray(importedData.formateurs)) {
+                        formateurs = importedData.formateurs;
+                    }
+
+                    updateDisplay();
+                    updateFormateursSelect();
+                    updateFormateursListe();
+
+                    showAutoSaveNotification(`✅ Importé: ${nbFormations} formation(s) et ${nbFormateurs} formateur(s) !`);
+                    
+                    event.target.value = '';
+                    
+                } catch (error) {
+                    console.error('Erreur lors de l\'import:', error);
+                    showAutoSaveNotification('❌ Erreur: Le fichier est corrompu !');
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Charger le logo
+        fetch('/mnt/user-data/uploads/Capture.PNG')
+            .then(response => response.blob())
+            .then(blob => {
+                const reader = new FileReader();
+                reader.onloadend = function() {
+                    document.getElementById('logoImg').src = reader.result;
+                };
+                reader.readAsDataURL(blob);
+            })
+            .catch(() => {
+                // Logo par défaut si échec
+            });
+    </script>
+</body>
+</html>
